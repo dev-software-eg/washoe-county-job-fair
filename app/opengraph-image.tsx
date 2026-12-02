@@ -169,8 +169,7 @@ export default function Image() {
                 fontSize: 26,
               }}
             >
-              Last fall: 90+ employers &amp; 3,600+ job openings. Even more
-              this spring!
+              Last fall: 90+ employers &amp; 3,600+ job openings.
             </div>
           </div>
         </div>
