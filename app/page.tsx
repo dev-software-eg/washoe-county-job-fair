@@ -1,33 +1,22 @@
 import Hero from "@/components/Hero";
+import SpringHero from "@/components/SpringHero";
 import Highlights from "@/components/Highlights";
 import WhatToExpect, { FAQ_ITEMS } from "@/components/WhatToExpect";
 import EmployerGrid from "@/components/EmployerGrid";
 import EmployerTable from "@/components/EmployerTable";
 import Footer from "@/components/Footer";
 
-const eventJsonLd = {
+// The Spring 2027 fair has no date or venue yet. Google's Event markup requires
+// both startDate and location, so until they're confirmed the page is described
+// as a save-the-date announcement. Once they're set, restore an Event node here
+// (the fall 2026 Event is in git history as a template).
+const pageJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Event",
-  name: "Northern Nevada's Largest No-Cost Career Fair",
+  "@type": "WebPage",
+  name: "Washoe County No-Cost Career Fair: Coming Spring 2027",
   description:
-    "Northern Nevada's largest no-cost career fair. Thursday, October 22, 2026, 11am–2pm at the Reno-Sparks Convention Center. 90+ employers hiring on the spot, on-site career coaching, and free job training resources.",
-  startDate: "2026-10-22T11:00:00-07:00",
-  endDate: "2026-10-22T14:00:00-07:00",
-  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-  eventStatus: "https://schema.org/EventRescheduled",
-  previousStartDate: "2026-08-24",
-  location: {
-    "@type": "Place",
-    name: "Reno-Sparks Convention Center",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "4590 S Virginia St",
-      addressLocality: "Reno",
-      addressRegion: "NV",
-      addressCountry: "US",
-    },
-  },
-  organizer: {
+    "Save the date: Northern Nevada's largest no-cost career fair returns in spring 2027. Date and venue announced soon. Our fall fair connected job seekers with 90+ employers and 3,600+ openings. This spring, we're back with employers hiring on the spot.",
+  publisher: {
     "@type": "GovernmentOrganization",
     name: "Washoe County",
     url: "https://www.washoecounty.gov/",
@@ -37,12 +26,6 @@ const eventJsonLd = {
       email: "biz-hub@detr.nv.gov",
       contactType: "customer service",
     },
-  },
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-    availability: "https://schema.org/InStock",
   },
 };
 
@@ -64,17 +47,20 @@ export default function Home() {
     <main className="flex flex-1 flex-col">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
       />
-      <script
+      {/* FAQ markup must match visible content: re-enable with <WhatToExpect />
+          once its FAQ answers are updated for spring (they cite fall 2026 dates). */}
+      {/* <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <Hero />
+      /> */}
+      {/* <Hero /> */}
+      <SpringHero />
       <Highlights />
-      <EmployerGrid />
-      <WhatToExpect />
-      <EmployerTable />
+      {/* <EmployerGrid /> */}
+      {/* <WhatToExpect /> */}
+      {/* <EmployerTable /> */}
       <Footer />
     </main>
   );

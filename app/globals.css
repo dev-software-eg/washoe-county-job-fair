@@ -8,8 +8,12 @@
 }
 
 @theme inline {
-  --breakpoint-hero-md: 941px;
-  --breakpoint-3xl: 1301px;
+  /* Hero layout switches. Set so the absolutely positioned seal never overlaps
+     the hero text: below hero-md it stacks above the text; from hero-md it sits
+     right of left-aligned text; from 3xl it sits left of centered text. Each
+     value leaves ~35-40px between seal and text at the switch point. */
+  --breakpoint-hero-md: 1220px;
+  --breakpoint-3xl: 1600px;
   --color-brand-yellow: var(--color-brand-yellow);
   --color-brand-blue: var(--color-brand-blue);
   --color-brand-dark: var(--color-brand-dark);
