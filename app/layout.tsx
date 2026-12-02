@@ -18,9 +18,10 @@ const robotoSlab = Roboto_Slab({
   weight: ["400", "700"],
 });
 
-const title = "No-Cost Career Fair | Washoe County | Oct 22, 2026";
+const title = "No-Cost Career Fair | Washoe County | Spring 2027";
+const socialTitle = "Save the Date: Washoe County No-Cost Career Fair, Spring 2027";
 const description =
-  "Northern Nevada's largest no-cost career fair. 3,600+ job openings from 90+ employers hiring on the spot. Thursday, October 22, 2026, 11am–2pm at the Reno-Sparks Convention Center.";
+  "Save the date: Northern Nevada's largest no-cost career fair returns in spring 2027, with employers hiring on the spot. Date and venue announced soon.";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.washoecountyjobfair.org";
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     "max-image-preview": "large",
   },
   openGraph: {
-    title,
+    title: socialTitle,
     description,
     url: siteUrl,
     type: "website",
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title,
+    title: socialTitle,
     description,
   },
 };
